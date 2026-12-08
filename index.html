@@ -145,6 +145,37 @@
       .feedback.show { display: block; }
       .feedback .score { font-weight: 700; font-size: 1.02rem; }
 
+      /* ---------- Hint box & retry reminder (attempt-1 feedback) ---------- */
+      .hint-box {
+        display: none;
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 9px;
+        background: var(--sel);
+        border: 1px solid var(--sel-line);
+        font-size: 0.95rem;
+      }
+      .hint-box.show { display: block; }
+      .hint-box .hb-title { font-weight: 700; margin: 0 0 6px; }
+      .hint-box ul { margin: 6px 0 0; padding-left: 20px; }
+      .hint-box li + li { margin-top: 4px; }
+      .retry-reminder {
+        display: none;
+        margin-top: 10px;
+        padding: 12px 14px;
+        border-radius: 9px;
+        background: var(--bad-bg);
+        border: 1px solid var(--bad);
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+      .retry-reminder.show { display: block; }
+      .retry-reminder p { margin: 0; }
+      .selfcheck { list-style: none; margin: 8px 0 0; padding: 0; }
+      .selfcheck li { margin: 0 0 6px; padding-left: 22px; position: relative; }
+      .selfcheck li:before { content: "\2610"; position: absolute; left: 0; }
+      .submit-msg { font-size: 0.93rem; color: var(--bad); font-weight: 600; margin: 10px 0 0; min-height: 1.2em; }
+
       /* ---------- HĐ4: điền khuyết ---------- */
       .cloze p { font-size: 1.0rem; margin: 0 0 14px; }
       .blank-wrap { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
@@ -301,7 +332,7 @@
 <section class="act" id="hd4">
   <h2>HĐ4 — Điền số liệu còn thiếu</h2>
   <p class="meta">Độc chất (DK1033) · Bài 2: Phương pháp phân lập các chất độc · khoảng 10 phút</p>
-  <div class="de-bai"><strong>Đề bài:</strong> Điền từ hoặc số còn thiếu vào 8 chỗ trống [1]–[8] trong 2 đoạn văn dưới đây. Mỗi chỗ trống chỉ có một đáp án đúng theo bài giảng.</div>
+  <div class="de-bai"><strong>Đề bài:</strong> Hãy điền từ hoặc số còn thiếu vào 8 chỗ trống [1]–[8] trong 2 đoạn văn dưới đây. Mỗi chỗ trống chỉ có một đáp án đúng theo bài giảng.</div>
   <div class="cloze">
     <h3 class="part-title">Đoạn A — Lấy mẫu, bảo quản mẫu</h3>
     <p>Mẫu nước tiểu lấy khoảng <span class="blank-wrap"><span class="blank-num">[1]</span><input class="blank" id="b1" type="text" autocomplete="off" aria-label="Chỗ trống 1" /></span><span class="answer-note" data-note="1"></span> (người lớn), mẫu dịch dạ dày lấy khoảng <span class="blank-wrap"><span class="blank-num">[2]</span><input class="blank" id="b2" type="text" autocomplete="off" aria-label="Chỗ trống 2" /></span><span class="answer-note" data-note="2"></span>, mẫu máu lấy khoảng <span class="blank-wrap"><span class="blank-num">[3]</span><input class="blank" id="b3" type="text" autocomplete="off" aria-label="Chỗ trống 3" /></span><span class="answer-note" data-note="3"></span> trong ống có <span class="blank-wrap"><span class="blank-num">[4]</span><input class="blank" id="b4" type="text" autocomplete="off" aria-label="Chỗ trống 4" /></span><span class="answer-note" data-note="4"></span>; mẫu nước tiểu và mẫu dịch dạ dày <span class="blank-wrap"><span class="blank-num">[5]</span><input class="blank" id="b5" type="text" autocomplete="off" aria-label="Chỗ trống 5" style="width:13em" /></span><span class="answer-note" data-note="5"></span>.</p>
@@ -320,7 +351,7 @@
 <section class="act" id="hd5">
   <h2>HĐ5 — Nối đúng cặp</h2>
   <p class="meta">Độc chất (DK1033) · Bài 2: Phương pháp phân lập các chất độc · khoảng 10 phút</p>
-  <div class="de-bai"><strong>Đề bài:</strong> Hoạt động gồm 2 phần, mỗi phần nối 6 ý ở Cột A với đúng một ý ở Cột B. Mỗi phần có 8 ý ở Cột B nhưng chỉ 6 ý được dùng đến — 2 ý còn lại là “bẫy”, đều là nội dung thật trong bài giảng nhưng thuộc đối tượng khác. Cách nối: chạm một ý ở Cột A rồi chạm ý tương ứng ở Cột B (trên máy tính có thể kéo – thả).</div>
+  <div class="de-bai"><strong>Đề bài:</strong> Hãy nối 6 ý ở Cột A với đúng một ý ở Cột B trong mỗi phần. Mỗi phần có 8 ý ở Cột B nhưng chỉ 6 ý được dùng đến — 2 ý còn lại là “bẫy”, đều là nội dung thật trong bài giảng nhưng thuộc đối tượng khác. Cách nối: chạm một ý ở Cột A rồi chạm ý tương ứng ở Cột B (trên máy tính có thể kéo – thả).</div>
 
   <h3 class="part-title">Phần A — Nối phương pháp phân lập với chất độc</h3>
   <p class="meta">Cột A: 6 phương pháp phân lập · Cột B: 8 nhóm chất độc / phương pháp (có 2 ý bẫy).</p>
@@ -357,7 +388,7 @@
     <p>4 → d: Chiết ở pH kiềm phân lập alkaloid, dẫn xuất phenothiazin, amphetamin.</p>
     <p>5 → e: Thuốc bảo vệ thực vật phân lập bằng kỹ thuật sắc ký.</p>
     <p>6 → f: Vô cơ hóa phân lập các kim loại nặng (As, Hg, Pb, Cu).</p>
-    <p>Hai ý “bẫy”: g. “Phản ứng hóa học đặc hiệu” là phương pháp xác định chất độc hữu cơ (mục 2.4.4); h. “Chiết đo quang” là phương pháp xác định kim loại ở mức vi lượng (mục 2.3.3) — cả hai đều là phương pháp thật trong bài giảng nhưng dùng để xác định, không phải để phân lập.</p>
+    <p>Hai ý “bẫy”: g. “Phản ứng hóa học đặc hiệu” là phương pháp xác định chất độc hữu cơ; h. “Chiết đo quang” là phương pháp xác định kim loại ở mức vi lượng — cả hai đều là phương pháp thật trong bài giảng nhưng dùng để xác định, không phải để phân lập.</p>
   </div>
 
   <h3 class="part-title">Phần B — Nối mẫu với cách lấy và bảo quản</h3>
@@ -403,7 +434,7 @@
 <section class="act" id="hd6">
   <h2>HĐ6 — Ca trực phòng xét nghiệm: viết phương án chiết</h2>
   <p class="meta">Độc chất (DK1033) · Bài 2: Phương pháp phân lập các chất độc · khoảng 15 phút</p>
-  <div class="de-bai"><strong>Đề bài:</strong> Viết phương án của bạn (3–5 câu cho mỗi tình huống), trả lời đúng các câu hỏi (a), (b), (c) trong từng tình huống. Hai tình huống dưới đây đều là giả định, không phải ca bệnh thật — và khác với ba tình huống đã làm ở HĐ3 của trang hoạt động tương tác Bài 2.</div>
+  <div class="de-bai"><strong>Đề bài:</strong> Hãy viết phương án của bạn (3–5 câu cho mỗi tình huống), trả lời đúng các câu hỏi (a), (b), (c) trong từng tình huống. Hai tình huống dưới đây đều là giả định, không phải ca bệnh thật — và khác với ba tình huống đã làm ở HĐ3 của trang hoạt động tương tác Bài 2.</div>
   <p class="hint">Tiêu chí chấm mỗi tình huống (10 điểm): đúng phương pháp chiết đặc biệt / đúng dung môi chiết — 3 điểm; đúng trình tự chiết / đúng tiêu chí chọn dung môi và pH — 4 điểm; đúng căn cứ từ bài giảng (số liệu, chống chỉ định, nguyên tắc) và diễn đạt rõ ràng — 3 điểm.</p>
 
   <div class="case" data-case="1">
@@ -411,8 +442,14 @@
     <p class="stem">Mẫu phủ tạng nghi nhiễm alkaloid đã được xử lý sơ bộ như phương pháp Svaicova: dùng cồn 95° ở pH acid, ngâm 24 giờ, loại mỡ bằng eter dầu hỏa, thu được hỗn hợp dạng sirô. Hãy viết phương án chiết của em, trả lời đủ ba ý:</p>
     <p class="ask">(a) Dùng phương pháp chiết đặc biệt nào để lấy hết alkaloid? (b) Trình tự chiết gồm những bước nào? (c) Vì sao không dùng phương pháp Svaicova để chiết lại và không dùng phương pháp Stass – Otto – Ogier?</p>
     <textarea class="answer" id="essay1" rows="6" placeholder="Viết phương án chiết của bạn (3–5 câu)…" aria-label="Phương án chiết tình huống 1"></textarea>
-    <p class="hint">Gợi ý: nghĩ về ba phương pháp chiết đặc biệt ở mục 2.4.3 và trình tự lấy hết alkaloid của từng phương pháp.</p>
-    <div class="btn-row"><button type="button" class="btn" data-model="1">Xem đáp án mẫu</button></div>
+    <p class="hint">Gợi ý: nghĩ về ba phương pháp chiết đặc biệt và trình tự lấy hết alkaloid của từng phương pháp.</p>
+    <div class="btn-row">
+      <button type="button" class="btn" data-submit="1">Nộp bài lần 1</button>
+      <button type="button" class="btn ghost" data-submit2="1" style="display:none">Nộp bài lần 2 (lần làm lại duy nhất)</button>
+      <button type="button" class="btn" data-model="1" disabled title="Đáp án mẫu chỉ hiện sau khi bạn nộp bài lần 2.">Xem đáp án mẫu</button>
+    </div>
+    <p class="submit-msg" data-submit-msg="1" role="status"></p>
+    <div class="hint-box" data-hint-box="1"></div>
     <div class="model" data-model-box="1">
       <div class="model-text"><p><strong>Đáp án mẫu — Tình huống 1:</strong> Dùng phương pháp tách bằng cồn – acid của Kohn Abrest. Trình tự chiết: chiết bằng eter ở môi trường acid, chiết bằng eter sau khi kiềm hóa bằng NaHCO3, cuối cùng với cloroform để lấy hết alkaloid. Không dùng phương pháp Svaicova để chiết lại vì Svaicova chỉ chiết lại bằng eter hay cloroform sau khi loại mỡ bằng eter dầu hỏa, không có trình tự 3 bước lấy hết alkaloid; không dùng phương pháp Stass – Otto – Ogier vì phương pháp này chỉ dùng cồn để tách alkaloid từ phủ tạng, không có trình tự chiết 3 bước trên.</p></div>
       <p class="hint">Tự chấm theo tiêu chí — đối chiếu bài viết của em với đáp án mẫu rồi tích vào các ý em đã làm đúng:</p>
@@ -430,8 +467,14 @@
     <p class="stem">Mẫu dịch chiết chứa barbituric, cần chiết bằng dung môi hữu cơ kém phân cực. Hãy viết phương án của bạn, trả lời đủ ba ý:</p>
     <p class="ask">(a) Chiết ở pH acid hay pH kiềm, và vì sao? (b) Chọn dung môi nào, và nêu tiêu chí chọn dung môi? (c) Vì sao không chọn cloroform và không chọn acetat ethyl, benzen hay cồn amylic?</p>
     <textarea class="answer" id="essay2" rows="6" placeholder="Viết phương án chiết của bạn (3–5 câu)…" aria-label="Phương án chiết tình huống 2"></textarea>
-    <p class="hint">Gợi ý: nhớ nhóm chất của barbituric ở mục 2.4.2 và hệ số phân bố K khi chọn dung môi.</p>
-    <div class="btn-row"><button type="button" class="btn" data-model="2">Xem đáp án mẫu</button></div>
+    <p class="hint">Gợi ý: nhớ nhóm chất của barbituric và hệ số phân bố K khi chọn dung môi.</p>
+    <div class="btn-row">
+      <button type="button" class="btn" data-submit="2">Nộp bài lần 1</button>
+      <button type="button" class="btn ghost" data-submit2="2" style="display:none">Nộp bài lần 2 (lần làm lại duy nhất)</button>
+      <button type="button" class="btn" data-model="2" disabled title="Đáp án mẫu chỉ hiện sau khi bạn nộp bài lần 2.">Xem đáp án mẫu</button>
+    </div>
+    <p class="submit-msg" data-submit-msg="2" role="status"></p>
+    <div class="hint-box" data-hint-box="2"></div>
     <div class="model" data-model-box="2">
       <div class="model-text"><p><strong>Đáp án mẫu — Tình huống 2:</strong> Chiết ở pH acid vì nhóm barbituric (cùng acid oxalic, acid salicylic, glycosid) được chiết bằng dung môi hữu cơ kém phân cực ở pH acid. Chọn eter hoặc eter dầu hỏa vì ít tạo nhũ với nước, dễ bay hơi, không làm hư hoạt chất; tiêu chí chọn dung môi là hệ số phân bố K = Cnước/Cdung môi càng nhỏ càng tốt. Không chọn cloroform vì dễ tạo nhũ với nước; không chọn acetat ethyl, benzen hay cồn amylic vì ít dùng trong chiết chất độc hữu cơ. Lưu ý: eter và eter dầu hỏa dễ gây cháy và nổ nên thao tác phải cẩn thận.</p></div>
       <p class="hint">Tự chấm theo tiêu chí — đối chiếu bài viết của em với đáp án mẫu rồi tích vào các ý em đã làm đúng:</p>
@@ -451,6 +494,16 @@
 (function () {
   "use strict";
 
+  /* ---------- Attempt-1 feedback: hints + reminder, never the model answer ----------
+     Model answers appear only after attempt 2 (or a fully correct attempt 1). */
+  var REMINDER_PT="Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.";
+  function hintListHTML(hints){
+    var h='<div class="hint-box show"><p class="hb-title">Gợi ý ôn tập</p><ul>';
+    hints.forEach(function(t){h+='<li>'+t+'</li>';});
+    h+='</ul></div><div class="retry-reminder show"><p>'+REMINDER_PT+'</p></div>';
+    return h;
+  }
+
   /* ============ HĐ4: điền khuyết ============ */
   var ANSWERS = {
     1: { show: "50 ml", accept: ["50 ml", "50ml", "50"] },
@@ -469,33 +522,73 @@
       .replace(/\s+/g, "");
   }
   var hd4Feedback = document.getElementById("hd4-feedback");
+  var hd4Attempts = 0;
+  var hd4Resets = 0;
+  var HD4_HINTS = {
+    1: "Ôn lại thể tích mẫu nước tiểu lấy ở người lớn.",
+    2: "Ôn lại thể tích mẫu dịch dạ dày.",
+    3: "Ôn lại thể tích mẫu máu lấy ở người lớn.",
+    4: "Ôn lại ống đựng mẫu máu và chất chống đông dùng cho mẫu máu.",
+    5: "Ôn lại cách bảo quản mẫu nước tiểu và mẫu dịch dạ dày — có thêm chất bảo quản hay không.",
+    6: "Ôn lại thời gian xay mẫu với dung môi.",
+    7: "Ôn lại thời gian lắc mẫu với dung môi.",
+    8: "Ôn lại tỉ lệ lượng dung môi chiết so với thể tích chất độc."
+  };
+  var HD4_NOTE =
+    "Lưu ý hay nhầm: ba thể tích mẫu (50/20/10 ml) — học theo cặp “mẫu – thể tích”; " +
+    "xay nhanh (5–10 phút) khác lắc lâu (24 giờ); " +
+    "tỉ lệ dung môi tính theo thể tích chất độc, không phải thể tích mẫu.";
   document.getElementById("hd4-check").addEventListener("click", function () {
     var score = 0;
+    var wrongNs = [];
     for (var n = 1; n <= 8; n++) {
       var input = document.getElementById("b" + n);
       var note = document.querySelector('[data-note="' + n + '"]');
       var val = norm(input.value);
       var ok = ANSWERS[n].accept.some(function (a) { return norm(a) === val; });
       input.classList.remove("right", "wrong");
+      note.classList.remove("show");
+      note.textContent = "";
       if (ok) {
         score++;
         input.classList.add("right");
-        note.classList.remove("show");
-        note.textContent = "";
       } else {
         input.classList.add("wrong");
-        note.textContent = "→ Đáp án: " + ANSWERS[n].show;
-        note.classList.add("show");
+        wrongNs.push(n);
       }
     }
-    hd4Feedback.innerHTML =
-      '<span class="score">Đúng ' + score + '/8.</span> ' +
-      "Lưu ý hay nhầm: ba thể tích mẫu (50/20/10 ml) — học theo cặp “mẫu – thể tích”; " +
-      "xay nhanh (5–10 phút) khác lắc lâu (24 giờ); " +
-      "tỉ lệ dung môi tính theo thể tích chất độc, không phải thể tích mẫu.";
-    hd4Feedback.classList.add("show");
+    hd4Attempts++;
+    if (score === 8) {
+      hd4Feedback.innerHTML =
+        '<span class="score">Đúng 8/8.</span> ' + HD4_NOTE;
+      hd4Feedback.classList.add("show");
+      document.getElementById("hd4-check").disabled = true;
+      document.getElementById("hd4-reset").disabled = true;
+    } else if (hd4Attempts >= 2) {
+      /* Attempt 2: the model answers (correct values) appear next to the wrong blanks. */
+      wrongNs.forEach(function (n) {
+        var note = document.querySelector('[data-note="' + n + '"]');
+        note.textContent = "→ Đáp án: " + ANSWERS[n].show;
+        note.classList.add("show");
+      });
+      hd4Feedback.innerHTML =
+        '<span class="score">Đúng ' + score + '/8.</span> ' +
+        "Đã hết 2 lần làm bài — đáp án đúng đã hiện cạnh mỗi chỗ trống sai. " + HD4_NOTE;
+      hd4Feedback.classList.add("show");
+      document.getElementById("hd4-check").disabled = true;
+      document.getElementById("hd4-reset").disabled = true;
+    } else {
+      /* Attempt 1: hints + reminder only — no correct values are shown. */
+      var hints = wrongNs.map(function (n) { return HD4_HINTS[n]; });
+      hd4Feedback.innerHTML =
+        '<span class="score">Đúng ' + score + '/8.</span> ' + hintListHTML(hints);
+      hd4Feedback.classList.add("show");
+    }
   });
   document.getElementById("hd4-reset").addEventListener("click", function () {
+    if (hd4Resets >= 1 || hd4Attempts >= 2) return;
+    hd4Resets++;
+    document.getElementById("hd4-reset").disabled = true;
     for (var n = 1; n <= 8; n++) {
       var input = document.getElementById("b" + n);
       input.value = "";
@@ -513,11 +606,11 @@
     A: {
       pairs: { "1": "a", "2": "b", "3": "c", "4": "d", "5": "e", "6": "f" },
       traps: {
-        g: "Ý gây nhiễu: “Phản ứng hóa học đặc hiệu” là phương pháp xác định chất độc hữu cơ (mục 2.4.4), không phải để phân lập.",
-        h: "Ý gây nhiễu: “Chiết đo quang” là phương pháp xác định kim loại ở mức vi lượng (mục 2.3.3), không phải để phân lập."
+        g: "Ý gây nhiễu: “Phản ứng hóa học đặc hiệu” là phương pháp xác định chất độc hữu cơ, không phải để phân lập.",
+        h: "Ý gây nhiễu: “Chiết đo quang” là phương pháp xác định kim loại ở mức vi lượng, không phải để phân lập."
       },
       tip: "Đúng 6/6. Mẹo học: mỗi phương pháp phân lập chỉ đúng với đúng nhóm chất độc của nó — học thuộc theo cặp “phương pháp – chất độc”.",
-      done: 0, selectedA: null
+      done: 0, selectedA: null, wrongAttempts: 0, resetsUsed: 0
     },
     B: {
       pairs: { "1": "a", "2": "b", "3": "c", "4": "d", "5": "e", "6": "f" },
@@ -526,7 +619,39 @@
         h: "Ý gây nhiễu: “Lấy sau khi bệnh nhân đã dùng thuốc điều trị” là sai — mẫu phải lấy càng sớm càng tốt, đặc biệt trước khi bệnh nhân sử dụng thuốc điều trị."
       },
       tip: "Đúng 6/6. Mẹo học: mỗi mẫu chỉ đúng với đúng cách lấy của nó — học thuộc theo cặp “mẫu – cách lấy”.",
-      done: 0, selectedA: null
+      done: 0, selectedA: null, wrongAttempts: 0, resetsUsed: 0
+    }
+  };
+
+  /* Hints name the topic to re-read; they never reveal the matching pair. */
+  var HD5_HINTS = {
+    A: {
+      byA: {
+        "1": "Ôn lại các chất độc phân lập bằng lọc hay thẩm tích.",
+        "2": "Ôn lại các chất độc dễ bay hơi phân lập bằng cất kéo hơi nước.",
+        "3": "Ôn lại nhóm chất độc chiết bằng dung môi hữu cơ kém phân cực ở pH acid.",
+        "4": "Ôn lại nhóm chất độc chiết bằng dung môi hữu cơ kém phân cực ở pH kiềm.",
+        "5": "Ôn lại nhóm chất độc phân lập bằng kỹ thuật sắc ký.",
+        "6": "Ôn lại các kim loại nặng phân lập bằng vô cơ hóa."
+      },
+      byTrap: {
+        g: "Ôn lại các phương pháp xác định chất độc hữu cơ — đâu là phương pháp xác định, đâu là phương pháp phân lập.",
+        h: "Ôn lại các phương pháp xác định kim loại ở mức vi lượng — đâu là phương pháp xác định, đâu là phương pháp phân lập."
+      }
+    },
+    B: {
+      byA: {
+        "1": "Ôn lại thể tích mẫu nước tiểu lấy ở người lớn.",
+        "2": "Ôn lại thể tích mẫu dịch dạ dày.",
+        "3": "Ôn lại thể tích mẫu máu và ống đựng mẫu máu.",
+        "4": "Ôn lại cách bảo quản mẫu nước tiểu và mẫu dịch dạ dày.",
+        "5": "Ôn lại cách lấy mẫu dịch dạ dày — lấy ở phần nào của dịch rửa.",
+        "6": "Ôn lại cách lấy mẫu máu khi nghi ngờ ngộ độc CO."
+      },
+      byTrap: {
+        g: "Ôn lại ống đựng mẫu máu và chất chống đông dùng cho mẫu máu.",
+        h: "Ôn lại thời điểm lấy mẫu — lấy trước hay sau khi bệnh nhân dùng thuốc điều trị."
+      }
     }
   };
 
@@ -561,16 +686,37 @@
         fb.classList.add("show");
         var ex = document.getElementById("explain-" + part.toLowerCase());
         if (ex) ex.style.display = "block";
+        var rbDone = document.querySelector('[data-reset="' + part + '"]');
+        if (rbDone) rbDone.disabled = true;
       } else {
         setMsg(part, "Đúng cặp " + P.done + "/6 — tiếp tục nối các cặp còn lại.", "good");
       }
     } else {
       bChip.classList.add("flash-wrong");
       setTimeout(function () { bChip.classList.remove("flash-wrong"); }, 900);
-      if (P.traps[bKey]) {
-        setMsg(part, P.traps[bKey], "warn");
+      P.wrongAttempts++;
+      if (P.wrongAttempts >= 2) {
+        /* Attempt 2: the model answers (full matching + trap notes) are revealed. */
+        if (P.traps[bKey]) {
+          setMsg(part, P.traps[bKey], "warn");
+        } else {
+          setMsg(part, "Chưa đúng cặp — đáp án đúng và giải thích đã hiện dưới đây.", "warn");
+        }
+        var ex2 = document.getElementById("explain-" + part.toLowerCase());
+        if (ex2) ex2.style.display = "block";
+        var fb2 = fbOf(part);
+        fb2.innerHTML = '<span class="score">Đã hết 2 lần làm bài ở phần này — đáp án đúng và giải thích đã hiện dưới đây.</span>';
+        fb2.classList.add("show");
+        grid.querySelectorAll(".chip:not(.matched)").forEach(function (c) { c.disabled = true; });
+        var rb2 = document.querySelector('[data-reset="' + part + '"]');
+        if (rb2) rb2.disabled = true;
       } else {
+        /* Attempt 1: hint + reminder only — the matching pair stays hidden. */
+        var hint = P.traps[bKey] ? HD5_HINTS[part].byTrap[bKey] : HD5_HINTS[part].byA[aKey];
         setMsg(part, "Chưa đúng cặp — thử lại với ý khác ở Cột B.", "warn");
+        var fb1 = fbOf(part);
+        fb1.innerHTML = hintListHTML([hint]);
+        fb1.classList.add("show");
       }
     }
   }
@@ -615,6 +761,9 @@
     btn.addEventListener("click", function () {
       var part = btn.getAttribute("data-reset");
       var P = PARTS[part];
+      if (P.resetsUsed >= 1 || P.wrongAttempts >= 2 || P.done >= 6) return;
+      P.resetsUsed = 1;
+      btn.disabled = true;
       P.done = 0;
       P.selectedA = null;
       gridOf(part).querySelectorAll(".chip").forEach(function (c) {
@@ -630,9 +779,74 @@
     });
   });
 
-  /* ============ HĐ6: tự luận + tự chấm ============ */
+  /* ============ HĐ6: tự luận + tự chấm ============
+     Minimal attempt structure: submit 1 → hint + self-check list + reminder
+     (no model text) → one redo (submit 2) → model answer appears. */
+  var hd6Attempts = { 1: 0, 2: 0 };
+  var HD6_HINTS = {
+    1: "Ôn lại ba phương pháp chiết đặc biệt và trình tự lấy hết alkaloid của từng phương pháp.",
+    2: "Ôn lại nhóm chất của barbituric, cách chọn dung môi chiết và tiêu chí chọn dung môi."
+  };
+  var HD6_CHECKS = {
+    1: [
+      "Đã nêu đúng tên phương pháp chiết đặc biệt dùng để lấy hết alkaloid?",
+      "Trình tự chiết có đủ ba bước theo đúng thứ tự?",
+      "Đã giải thích vì sao không dùng phương pháp Svaicova để chiết lại và không dùng phương pháp Stass – Otto – Ogier?"
+    ],
+    2: [
+      "Đã chọn đúng pH chiết cho nhóm barbituric và giải thích vì sao?",
+      "Đã chọn đúng dung môi chiết và nêu đúng tiêu chí chọn dung môi?",
+      "Đã giải thích vì sao không chọn cloroform và không chọn acetat ethyl, benzen hay cồn amylic?"
+    ]
+  };
+  function hd6HintHTML(n) {
+    var h = '<div class="hint-box show"><p class="hb-title">Gợi ý ôn tập</p><ul><li>' + HD6_HINTS[n] + '</li></ul>';
+    h += '<p style="margin:10px 0 0;font-weight:700">Tự kiểm tra bài của bạn trước khi làm lần 2:</p><ul class="selfcheck">';
+    HD6_CHECKS[n].forEach(function (c) { h += '<li>' + c + '</li>'; });
+    h += '</ul></div><div class="retry-reminder show"><p>' + REMINDER_PT + '</p></div>';
+    return h;
+  }
+  document.querySelectorAll("[data-submit]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var n = btn.getAttribute("data-submit");
+      var ta = document.getElementById("essay" + n);
+      var msg = document.querySelector('[data-submit-msg="' + n + '"]');
+      if (!ta.value.trim()) {
+        msg.textContent = "Hãy viết phương án của bạn (3–5 câu) trước khi nộp bài.";
+        return;
+      }
+      msg.textContent = "";
+      hd6Attempts[n] = 1;
+      var box = document.querySelector('[data-hint-box="' + n + '"]');
+      box.innerHTML = hd6HintHTML(n);
+      box.classList.add("show");
+      btn.disabled = true;
+      var btn2 = document.querySelector('[data-submit2="' + n + '"]');
+      if (btn2) btn2.style.display = "";
+    });
+  });
+  document.querySelectorAll("[data-submit2]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var n = btn.getAttribute("data-submit2");
+      var ta = document.getElementById("essay" + n);
+      var msg = document.querySelector('[data-submit-msg="' + n + '"]');
+      if (!ta.value.trim()) {
+        msg.textContent = "Hãy viết phương án của bạn (3–5 câu) trước khi nộp bài.";
+        return;
+      }
+      msg.textContent = "";
+      hd6Attempts[n] = 2;
+      btn.disabled = true;
+      var box = document.querySelector('[data-model-box="' + n + '"]');
+      if (box) box.classList.add("show");
+      var modelBtn = document.querySelector('[data-model="' + n + '"]');
+      if (modelBtn) { modelBtn.disabled = false; modelBtn.textContent = "Ẩn đáp án mẫu"; }
+      updateHd6Total();
+    });
+  });
   document.querySelectorAll("[data-model]").forEach(function (btn) {
     btn.addEventListener("click", function () {
+      if (hd6Attempts[btn.getAttribute("data-model")] < 2) return;
       var box = document.querySelector('[data-model-box="' + btn.getAttribute("data-model") + '"]');
       var open = box.classList.toggle("show");
       btn.textContent = open ? "Ẩn đáp án mẫu" : "Xem đáp án mẫu";
