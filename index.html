@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Bài 2 — Phương pháp phân lập các chất độc: Hoạt động Post-test</title>
+<style>
+
+      :root {
+        --bg: #e7f0ee;
+        --panel: #ffffff;
+        --panel-soft: #f2f5f7;
+        --ink: #1d2a33;
+        --muted: #54666f;
+        --line: #c3d0d8;
+        --smoke: #14524b;
+        --smoke-deep: #0c3b37;
+        --smoke-soft: #7fa8a0;
+        --red: #c0392b;
+        --red-dark: #96281b;
+        --brown: #7b3f2a;
+        --ok: #1c7a44;
+        --ok-bg: #e2f1e7;
+        --bad: #b03a2e;
+        --bad-bg: #fae7e4;
+        --sel: #fdf3e3;
+        --sel-line: #d99a26;
+        --shadow: 0 2px 10px rgba(34, 57, 75, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e1f1c;
+          --panel: #142b26;
+          --panel-soft: #1b352f;
+          --ink: #ecf2f5;
+          --muted: #a7bac5;
+          --line: #2a4a41;
+          --smoke: #8fc4b8;
+          --smoke-deep: #0c1f1b;
+          --smoke-soft: #6e968c;
+          --red: #e88a7d;
+          --red-dark: #e88a7d;
+          --brown: #d09a7e;
+          --ok: #7fd6a4;
+          --ok-bg: #1d3d2c;
+          --bad: #f0a196;
+          --bad-bg: #472723;
+          --sel: #4a3d1d;
+          --sel-line: #d99a26;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        background:
+          radial-gradient(ellipse 90% 340px at 15% -60px, rgba(127, 168, 160, 0.35), transparent 70%),
+          radial-gradient(ellipse 70% 300px at 90% -40px, rgba(20, 82, 75, 0.22), transparent 70%),
+          var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 14px 40px; }
+
+      /* ---------- Header ---------- */
+      header.hero {
+        background: linear-gradient(160deg, #14524b 0%, #0c3b37 70%, #0a2e29 100%);
+        color: #f2f6f8;
+        margin: 0 -14px;
+        padding: 22px 18px 18px;
+        overflow: hidden;
+        position: relative;
+      }
+      header.hero .scene { display: block; width: 100%; height: auto; max-height: 150px; margin-bottom: 10px; }
+      header.hero h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.35rem, 5.2vw, 1.9rem);
+        line-height: 1.25;
+        margin: 0 0 6px;
+        font-weight: 700;
+      }
+      header.hero p.lead { margin: 0; color: #cfdde6; font-size: 0.98rem; max-width: 620px; }
+
+      /* ---------- Sections ---------- */
+      section.act {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 20px 18px 22px;
+        margin-top: 22px;
+      }
+      section.act > h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.28rem;
+        margin: 0 0 4px;
+        color: var(--smoke);
+      }
+      @media (prefers-color-scheme: dark) { section.act > h2 { color: #a5c4b8; } }
+      .meta { color: var(--muted); font-size: 0.88rem; margin: 0 0 12px; }
+      .de-bai {
+        background: var(--panel-soft);
+        border-left: 4px solid var(--smoke-soft);
+        border-radius: 0 8px 8px 0;
+        padding: 10px 14px;
+        margin: 0 0 16px;
+        font-size: 0.97rem;
+      }
+      .de-bai strong { color: var(--smoke); }
+      @media (prefers-color-scheme: dark) { .de-bai strong { color: #a5c4b8; } }
+      h3.part-title { font-size: 1.05rem; margin: 20px 0 8px; color: var(--ink); }
+      h3.part-title:first-of-type { margin-top: 4px; }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        appearance: none;
+        border: 1px solid var(--smoke);
+        background: var(--smoke);
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        border-radius: 9px;
+        padding: 10px 20px;
+        min-height: 44px;
+        cursor: pointer;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn.ghost { background: transparent; color: var(--smoke); }
+      @media (prefers-color-scheme: dark) { .btn.ghost { color: #a5c4b8; border-color: #a5c4b8; } }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+      .feedback {
+        display: none;
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 9px;
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        font-size: 0.95rem;
+      }
+      .feedback.show { display: block; }
+      .feedback .score { font-weight: 700; font-size: 1.02rem; }
+
+      /* ---------- HĐ4: điền khuyết ---------- */
+      .cloze p { font-size: 1.0rem; margin: 0 0 14px; }
+      .blank-wrap { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+      .blank-num { font-weight: 700; color: var(--red-dark); font-size: 0.85em; }
+      input.blank {
+        font: inherit;
+        width: 9.5em;
+        min-height: 44px;
+        padding: 6px 8px;
+        border: 1.5px solid var(--smoke-soft);
+        border-radius: 7px;
+        background: var(--panel);
+        color: var(--ink);
+        text-align: center;
+      }
+      input.blank:focus { outline: 2px solid var(--smoke); outline-offset: 1px; }
+      input.blank.right { border-color: var(--ok); background: var(--ok-bg); }
+      input.blank.wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .answer-note { display: none; font-size: 0.85em; color: var(--bad); font-weight: 600; }
+      .answer-note.show { display: inline; }
+
+      /* ---------- HĐ5: nối cột ---------- */
+      .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 620px) { .match-grid { grid-template-columns: 1fr; } }
+      .col-head { font-weight: 700; font-size: 0.9rem; color: var(--muted); margin: 0 0 8px; letter-spacing: 0.02em; }
+      .chip {
+        display: flex; align-items: flex-start; gap: 8px;
+        width: 100%;
+        text-align: left;
+        font: inherit;
+        font-size: 0.94rem;
+        line-height: 1.4;
+        background: var(--panel);
+        color: var(--ink);
+        border: 1.5px solid var(--line);
+        border-radius: 9px;
+        padding: 10px 12px;
+        min-height: 44px;
+        margin: 0 0 8px;
+        cursor: pointer;
+      }
+      .chip .tag {
+        flex: 0 0 auto;
+        font-weight: 700;
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 0 7px;
+        line-height: 1.5;
+        font-size: 0.85em;
+      }
+      .chip.selected { background: var(--sel); border-color: var(--sel-line); }
+      .chip.matched { background: var(--ok-bg); border-color: var(--ok); cursor: default; opacity: 0.92; }
+      .chip.matched .tag { background: var(--ok); color: #fff; border-color: var(--ok); }
+      .chip.flash-wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .chip[draggable="true"] { cursor: grab; }
+      .match-msg { min-height: 1.4em; font-size: 0.93rem; margin: 6px 0 0; }
+      .match-msg.warn { color: var(--bad); font-weight: 600; }
+      .match-msg.good { color: var(--ok); font-weight: 600; }
+
+      /* ---------- HĐ6: tự luận ---------- */
+      .case {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 0 0 18px;
+        background: var(--panel);
+      }
+      .case h3 { margin: 0 0 8px; font-size: 1.03rem; }
+      .case .stem { background: var(--panel-soft); border-radius: 8px; padding: 10px 12px; margin: 0 0 10px; font-size: 0.96rem; }
+      .case .ask { margin: 0 0 10px; font-size: 0.96rem; }
+      textarea.answer {
+        width: 100%;
+        min-height: 120px;
+        font: inherit;
+        padding: 10px 12px;
+        border: 1.5px solid var(--smoke-soft);
+        border-radius: 8px;
+        background: var(--panel);
+        color: var(--ink);
+        resize: vertical;
+      }
+      textarea.answer:focus { outline: 2px solid var(--smoke); outline-offset: 1px; }
+      .model { display: none; margin-top: 14px; }
+      .model.show { display: block; }
+      .model .model-text {
+        background: var(--ok-bg);
+        border: 1px solid var(--ok);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 0.95rem;
+      }
+      .model .model-text p { margin: 0; }
+      .hint { font-size: 0.9rem; color: var(--muted); margin: 12px 0 6px; }
+      .criteria { list-style: none; margin: 8px 0 0; padding: 0; }
+      .criteria li { margin: 0 0 8px; }
+      .criteria label {
+        display: flex; align-items: flex-start; gap: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        min-height: 44px;
+        cursor: pointer;
+        font-size: 0.94rem;
+        background: var(--panel);
+      }
+      .criteria input[type="checkbox"] { width: 22px; height: 22px; flex: 0 0 auto; margin-top: 1px; accent-color: var(--smoke); }
+      .criteria .pts { margin-left: auto; flex: 0 0 auto; font-weight: 700; color: var(--smoke); }
+      @media (prefers-color-scheme: dark) { .criteria .pts { color: #a5c4b8; } }
+      .case-score { font-weight: 700; margin-top: 8px; }
+      .grand-score {
+        display: none;
+        margin-top: 4px;
+        padding: 12px 14px;
+        border-radius: 9px;
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        font-weight: 700;
+        font-size: 1.02rem;
+      }
+      .grand-score.show { display: block; }
+      sub, sup { font-size: 0.72em; }
+    
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <svg class="scene" viewBox="0 0 880 150" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2">
+      <path d="M70 30 h26 v62 a15 15 0 0 1 -30 0 z M83 30 v-10 M66 48 h26 M66 64 h26" />
+      <path d="M200 40 h30 v40 a17 17 0 0 1 -34 0 z M215 40 v-12 M196 58 h30" />
+      <path d="M340 28 q20 24 0 48 q-20 -24 0 -48z M340 76 v34 M326 110 h28" />
+      <circle cx="470" cy="52" r="30" />
+      <path d="M470 22 v60 M440 52 h60" />
+      <path d="M600 34 h24 v48 a14 14 0 0 1 -28 0 z M612 34 v-10 M596 52 h24 M596 66 h24" />
+      <path d="M720 30 l16 52 h-32 z M720 82 v30 M706 112 h28" />
+      <circle cx="820" cy="50" r="11" />
+      <circle cx="852" cy="70" r="8" />
+      <circle cx="790" cy="74" r="7" />
+    </g>
+    <g fill="rgba(255,255,255,0.12)">
+      <rect x="64" y="64" width="34" height="16" rx="7" />
+      <rect x="194" y="60" width="38" height="14" rx="7" />
+      <rect x="594" y="60" width="32" height="14" rx="7" />
+    </g>
+  </svg>
+  <h1>Bài 2 — Phương pháp phân lập các chất độc: Hoạt động Post-test</h1>
+  <p class="lead">Đã qua Post-test 10 câu — giờ kiểm tra lại bằng ba hình thức khác: điền số liệu, nối cặp và viết phương án chiết.</p>
+  <p class="lead" style="margin-top:6px;font-size:0.9rem">HĐ4–HĐ6 là hoạt động Post-test bổ sung, không thay Post-test 10 câu trắc nghiệm và không tính vào điểm mở khóa Bài 3.</p>
+</header>
+
+<!-- ================= HĐ4 ================= -->
+<section class="act" id="hd4">
+  <h2>HĐ4 — Điền số liệu còn thiếu</h2>
+  <p class="meta">Độc chất (DK1033) · Bài 2: Phương pháp phân lập các chất độc · khoảng 10 phút</p>
+  <div class="de-bai"><strong>Đề bài:</strong> Điền từ hoặc số còn thiếu vào 8 chỗ trống [1]–[8] trong 2 đoạn văn dưới đây. Mỗi chỗ trống chỉ có một đáp án đúng theo bài giảng.</div>
+  <div class="cloze">
+    <p><strong>Đoạn A — Lấy mẫu, bảo quản mẫu</strong></p>
+    <p>Mẫu nước tiểu lấy khoảng <span class="blank-wrap"><span class="blank-num">[1]</span><input class="blank" id="b1" type="text" autocomplete="off" /></span><span class="answer-note" data-note="1"></span> (người lớn), mẫu dịch dạ dày lấy khoảng <span class="blank-wrap"><span class="blank-num">[2]</span><input class="blank" id="b2" type="text" autocomplete="off" /></span><span class="answer-note" data-note="2"></span>, mẫu máu lấy khoảng <span class="blank-wrap"><span class="blank-num">[3]</span><input class="blank" id="b3" type="text" autocomplete="off" /></span><span class="answer-note" data-note="3"></span> trong ống có <span class="blank-wrap"><span class="blank-num">[4]</span><input class="blank" id="b4" type="text" autocomplete="off" /></span><span class="answer-note" data-note="4"></span>; mẫu nước tiểu và mẫu dịch dạ dày <span class="blank-wrap"><span class="blank-num">[5]</span><input class="blank" id="b5" type="text" autocomplete="off" style="width:13em" /></span><span class="answer-note" data-note="5"></span>.</p>
+    <p><strong>Đoạn B — Chiết xuất</strong></p>
+    <p>Xay mẫu với dung môi trong <span class="blank-wrap"><span class="blank-num">[6]</span><input class="blank" id="b6" type="text" autocomplete="off" /></span><span class="answer-note" data-note="6"></span>, lắc mẫu với dung môi trong <span class="blank-wrap"><span class="blank-num">[7]</span><input class="blank" id="b7" type="text" autocomplete="off" /></span><span class="answer-note" data-note="7"></span>; lượng dung môi chiết gấp <span class="blank-wrap"><span class="blank-num">[8]</span><input class="blank" id="b8" type="text" autocomplete="off" /></span><span class="answer-note" data-note="8"></span> thể tích chất độc.</p>
+  </div>
+  <p class="hint">Mẹo: ba thể tích mẫu (50/20/10 ml) — học theo cặp “mẫu – thể tích”; xay nhanh (5–10 phút) khác lắc lâu (24 giờ).</p>
+  <div class="btn-row">
+    <button type="button" class="btn" id="hd4-check">Kiểm tra</button>
+    <button type="button" class="btn ghost" id="hd4-reset">Làm lại</button>
+  </div>
+  <div class="feedback" id="hd4-feedback" role="status"></div>
+</section>
+
+<!-- ================= HĐ5 ================= -->
+<section class="act" id="hd5">
+  <h2>HĐ5 — Nối đúng cặp</h2>
+  <p class="meta">Độc chất (DK1033) · Bài 2: Phương pháp phân lập các chất độc · khoảng 10 phút</p>
+  <div class="de-bai"><strong>Đề bài:</strong> Hoạt động gồm 2 phần, mỗi phần nối 6 ý ở Cột A với đúng một ý ở Cột B. Mỗi phần có 8 ý ở Cột B nhưng chỉ 6 ý được dùng đến — 2 ý còn lại là “bẫy”, đều là nội dung thật trong bài giảng nhưng thuộc đối tượng khác. Cách nối: chạm một ý ở Cột A rồi chạm ý tương ứng ở Cột B (trên máy tính có thể kéo – thả).</div>
+
+  <h3 class="part-title">Phần A — Nối phương pháp phân lập với chất độc</h3>
+  <p class="meta">Cột A: 6 phương pháp phân lập · Cột B: 8 nhóm chất độc / phương pháp (có 2 ý bẫy).</p>
+  <div class="match-grid" data-part="A">
+    <div>
+      <p class="col-head">Cột A — Phương pháp phân lập</p>
+      <button type="button" class="chip" data-side="a" data-key="1" draggable="true"><span class="tag">1</span><span>Lọc hay thẩm tích</span></button>
+      <button type="button" class="chip" data-side="a" data-key="2" draggable="true"><span class="tag">2</span><span>Cất kéo hơi nước</span></button>
+      <button type="button" class="chip" data-side="a" data-key="3" draggable="true"><span class="tag">3</span><span>Chiết bằng dung môi hữu cơ kém phân cực ở pH acid</span></button>
+      <button type="button" class="chip" data-side="a" data-key="4" draggable="true"><span class="tag">4</span><span>Chiết bằng dung môi hữu cơ kém phân cực ở pH kiềm</span></button>
+      <button type="button" class="chip" data-side="a" data-key="5" draggable="true"><span class="tag">5</span><span>Sắc ký</span></button>
+      <button type="button" class="chip" data-side="a" data-key="6" draggable="true"><span class="tag">6</span><span>Vô cơ hóa</span></button>
+    </div>
+    <div>
+      <p class="col-head">Cột B — Chất độc</p>
+      <button type="button" class="chip" data-side="b" data-key="c"><span class="tag">c</span><span>Barbituric, acid oxalic, acid salicylic, glycosid</span></button>
+      <button type="button" class="chip" data-side="b" data-key="a"><span class="tag">a</span><span>Anion độc (NO2-, NO3-, C2O42-, BO2-)</span></button>
+      <button type="button" class="chip" data-side="b" data-key="f"><span class="tag">f</span><span>Kim loại nặng (As, Hg, Pb, Cu)</span></button>
+      <button type="button" class="chip" data-side="b" data-key="h"><span class="tag">h</span><span>Chiết đo quang</span></button>
+      <button type="button" class="chip" data-side="b" data-key="b"><span class="tag">b</span><span>Ethanol, cyanid, aldehyd, ceton, phenol</span></button>
+      <button type="button" class="chip" data-side="b" data-key="e"><span class="tag">e</span><span>Thuốc bảo vệ thực vật</span></button>
+      <button type="button" class="chip" data-side="b" data-key="g"><span class="tag">g</span><span>Phản ứng hóa học đặc hiệu</span></button>
+      <button type="button" class="chip" data-side="b" data-key="d"><span class="tag">d</span><span>Alkaloid, dẫn xuất phenothiazin, amphetamin</span></button>
+    </div>
+  </div>
+  <p class="match-msg" data-msg="A"></p>
+  <div class="feedback" data-feedback="A" role="status"></div>
+  <div class="feedback show" id="explain-a" style="display:none">
+    <p><strong>Vì sao nối như vậy?</strong></p>
+    <p>1 → a: Lọc hay thẩm tích phân lập các anion độc (NO2-, NO3-, C2O42-, BO2-).</p>
+    <p>2 → b: Cất kéo hơi nước phân lập các chất độc dễ bay hơi (ethanol, cyanid, aldehyd, ceton, phenol).</p>
+    <p>3 → c: Chiết ở pH acid phân lập barbituric, acid oxalic, acid salicylic, glycosid.</p>
+    <p>4 → d: Chiết ở pH kiềm phân lập alkaloid, dẫn xuất phenothiazin, amphetamin.</p>
+    <p>5 → e: Thuốc bảo vệ thực vật phân lập bằng kỹ thuật sắc ký.</p>
+    <p>6 → f: Vô cơ hóa phân lập các kim loại nặng (As, Hg, Pb, Cu).</p>
+    <p>Hai ý “bẫy”: g. “Phản ứng hóa học đặc hiệu” là phương pháp xác định chất độc hữu cơ (mục 2.4.4); h. “Chiết đo quang” là phương pháp xác định kim loại ở mức vi lượng (mục 2.3.3) — cả hai đều là phương pháp thật trong bài giảng nhưng dùng để xác định, không phải để phân lập.</p>
+  </div>
+  <div class="btn-row"><button type="button" class="btn ghost" data-reset="A">Làm lại Phần A</button></div>
+
+  <h3 class="part-title">Phần B — Nối mẫu với cách lấy và bảo quản</h3>
+  <p class="meta">Cột A: 6 yêu cầu về mẫu · Cột B: 8 cách lấy / bảo quản (có 2 ý bẫy). Mỗi mẫu chỉ đúng với đúng cách lấy của nó — học thuộc theo cặp “mẫu – cách lấy”.</p>
+  <div class="match-grid" data-part="B">
+    <div>
+      <p class="col-head">Cột A — Mẫu</p>
+      <button type="button" class="chip" data-side="a" data-key="1" draggable="true"><span class="tag">1</span><span>Nước tiểu (người lớn)</span></button>
+      <button type="button" class="chip" data-side="a" data-key="2" draggable="true"><span class="tag">2</span><span>Dịch dạ dày</span></button>
+      <button type="button" class="chip" data-side="a" data-key="3" draggable="true"><span class="tag">3</span><span>Máu (người lớn)</span></button>
+      <button type="button" class="chip" data-side="a" data-key="4" draggable="true"><span class="tag">4</span><span>Nước tiểu và dịch dạ dày</span></button>
+      <button type="button" class="chip" data-side="a" data-key="5" draggable="true"><span class="tag">5</span><span>Dịch dạ dày</span></button>
+      <button type="button" class="chip" data-side="a" data-key="6" draggable="true"><span class="tag">6</span><span>Máu nghi ngờ ngộ độc CO</span></button>
+    </div>
+    <div>
+      <p class="col-head">Cột B — Cách lấy / bảo quản</p>
+      <button type="button" class="chip" data-side="b" data-key="d"><span class="tag">d</span><span>Không thêm chất bảo quản</span></button>
+      <button type="button" class="chip" data-side="b" data-key="b"><span class="tag">b</span><span>Khoảng 20 ml</span></button>
+      <button type="button" class="chip" data-side="b" data-key="h"><span class="tag">h</span><span>Lấy sau khi bệnh nhân đã dùng thuốc điều trị</span></button>
+      <button type="button" class="chip" data-side="b" data-key="a"><span class="tag">a</span><span>Khoảng 50 ml</span></button>
+      <button type="button" class="chip" data-side="b" data-key="f"><span class="tag">f</span><span>Tránh để khoảng không khí trong ống phía trên mẫu</span></button>
+      <button type="button" class="chip" data-side="b" data-key="c"><span class="tag">c</span><span>Khoảng 10 ml, đựng trong ống có heparin</span></button>
+      <button type="button" class="chip" data-side="b" data-key="g"><span class="tag">g</span><span>Đựng trong ống không có chất chống đông</span></button>
+      <button type="button" class="chip" data-side="b" data-key="e"><span class="tag">e</span><span>Lấy phần đầu của dịch rửa</span></button>
+    </div>
+  </div>
+  <p class="match-msg" data-msg="B"></p>
+  <div class="feedback" data-feedback="B" role="status"></div>
+  <div class="feedback show" id="explain-b" style="display:none">
+    <p><strong>Vì sao nối như vậy?</strong></p>
+    <p>1 → a: Mẫu nước tiểu lấy khoảng 50 ml (người lớn).</p>
+    <p>2 → b: Mẫu dịch dạ dày lấy khoảng 20 ml.</p>
+    <p>3 → c: Mẫu máu lấy khoảng 10 ml (người lớn), đựng trong ống có heparin.</p>
+    <p>4 → d: Mẫu nước tiểu và dịch dạ dày không thêm chất bảo quản.</p>
+    <p>5 → e: Dịch dạ dày nên lấy ở phần đầu của dịch rửa (nồng độ chất độc thấp ở phần sau).</p>
+    <p>6 → f: Nghi ngờ ngộ độc CO thì khi lấy mẫu máu tránh để khoảng không khí trong ống phía trên mẫu.</p>
+    <p>Hai ý “bẫy”: g. “Đựng trong ống không có chất chống đông” sai vì mẫu máu đựng trong ống có heparin; h. “Lấy sau khi bệnh nhân đã dùng thuốc điều trị” sai vì mẫu phải lấy càng sớm càng tốt, đặc biệt trước khi bệnh nhân sử dụng thuốc điều trị.</p>
+  </div>
+  <div class="btn-row"><button type="button" class="btn ghost" data-reset="B">Làm lại Phần B</button></div>
+</section>
+
+<!-- ================= HĐ6 ================= -->
+<section class="act" id="hd6">
+  <h2>HĐ6 — Ca trực phòng xét nghiệm: viết phương án chiết</h2>
+  <p class="meta">Độc chất (DK1033) · Bài 2: Phương pháp phân lập các chất độc · khoảng 15 phút</p>
+  <div class="de-bai"><strong>Đề bài:</strong> Viết phương án của bạn (3–5 câu cho mỗi tình huống), trả lời đúng các câu hỏi (a), (b), (c) trong từng tình huống. Hai tình huống dưới đây đều là giả định, không phải ca bệnh thật — và khác với ba tình huống đã làm ở HĐ3 của trang hoạt động tương tác Bài 2.</div>
+  <p class="hint">Tiêu chí chấm mỗi tình huống (10 điểm): đúng phương pháp chiết đặc biệt / đúng dung môi chiết — 3 điểm; đúng trình tự chiết / đúng tiêu chí chọn dung môi và pH — 4 điểm; đúng căn cứ từ bài giảng (số liệu, chống chỉ định, nguyên tắc) và diễn đạt rõ ràng — 3 điểm.</p>
+
+  <div class="case">
+    <h3>Tình huống 1 — Mẫu phủ tạng nghi nhiễm alkaloid</h3>
+    <p class="stem">Mẫu phủ tạng nghi nhiễm alkaloid đã được xử lý sơ bộ như phương pháp Svaicova: dùng cồn 95° ở pH acid, ngâm 24 giờ, loại mỡ bằng eter dầu hỏa, thu được hỗn hợp dạng sirô. Hãy viết phương án chiết của em, trả lời đủ ba ý:</p>
+    <p class="ask">(a) Dùng phương pháp chiết đặc biệt nào để lấy hết alkaloid? (b) Trình tự chiết gồm những bước nào? (c) Vì sao không dùng phương pháp Svaicova để chiết lại và không dùng phương pháp Stass – Otto – Ogier?</p>
+    <textarea class="answer" id="essay1" placeholder="Viết phương án chiết của bạn (3–5 câu)…"></textarea>
+    <p class="hint">Gợi ý: nghĩ về ba phương pháp chiết đặc biệt ở mục 2.4.3 và trình tự lấy hết alkaloid của từng phương pháp.</p>
+    <div class="btn-row"><button type="button" class="btn ghost" data-model="1">Xem đáp án mẫu</button></div>
+    <div class="model" data-model-box="1">
+      <div class="model-text"><p><strong>Đáp án mẫu — Tình huống 1:</strong> Dùng phương pháp tách bằng cồn – acid của Kohn Abrest. Trình tự chiết: chiết bằng eter ở môi trường acid, chiết bằng eter sau khi kiềm hóa bằng NaHCO3, cuối cùng chiết bằng cloroform để lấy hết alkaloid. Không dùng phương pháp Svaicova để chiết lại vì Svaicova chỉ chiết lại bằng eter hay cloroform sau khi loại mỡ bằng eter dầu hỏa, không có trình tự ba bước lấy hết alkaloid; không dùng phương pháp Stass – Otto – Ogier vì phương pháp này chỉ dùng cồn để tách alkaloid từ phủ tạng, không có trình tự chiết ba bước trên.</p></div>
+      <p class="hint">Tự chấm theo tiêu chí — đối chiếu bài viết của em với đáp án mẫu rồi tích vào các ý em đã làm đúng:</p>
+      <ul class="criteria">
+        <li><label><input type="checkbox" data-case-points="1" data-points="3" /> Nêu đúng phương pháp chiết đặc biệt: tách bằng cồn – acid của Kohn Abrest <span class="pts">3 điểm</span></label></li>
+        <li><label><input type="checkbox" data-case-points="1" data-points="4" /> Trình tự chiết đúng đủ ba bước: eter ở môi trường acid → eter sau khi kiềm hóa bằng NaHCO3 → cloroform lấy hết alkaloid <span class="pts">4 điểm</span></label></li>
+        <li><label><input type="checkbox" data-case-points="1" data-points="3" /> Giải thích đúng vì sao không dùng Svaicova (chỉ chiết lại bằng eter hay cloroform) và không dùng Stass – Otto – Ogier (chỉ dùng cồn), diễn đạt rõ ràng <span class="pts">3 điểm</span></label></li>
+      </ul>
+      <p class="case-score" data-case-score="1">Điểm tự chấm tình huống 1: 0/10</p>
+    </div>
+  </div>
+
+  <div class="case">
+    <h3>Tình huống 2 — Chiết barbituric bằng dung môi hữu cơ</h3>
+    <p class="stem">Mẫu dịch chiết chứa barbituric, cần chiết bằng dung môi hữu cơ kém phân cực. Hãy viết phương án của bạn, trả lời đủ ba ý:</p>
+    <p class="ask">(a) Chiết ở pH acid hay pH kiềm, và vì sao? (b) Chọn dung môi nào, và nêu tiêu chí chọn dung môi? (c) Vì sao không chọn cloroform và không chọn acetat ethyl, benzen hay cồn amylic?</p>
+    <textarea class="answer" id="essay2" placeholder="Viết phương án chiết của bạn (3–5 câu)…"></textarea>
+    <p class="hint">Gợi ý: nhớ nhóm chất của barbituric ở mục 2.4.2 và hệ số phân bố K khi chọn dung môi.</p>
+    <div class="btn-row"><button type="button" class="btn ghost" data-model="2">Xem đáp án mẫu</button></div>
+    <div class="model" data-model-box="2">
+      <div class="model-text"><p><strong>Đáp án mẫu — Tình huống 2:</strong> Chiết ở pH acid vì nhóm barbituric (cùng acid oxalic, acid salicylic, glycosid) được chiết bằng dung môi hữu cơ kém phân cực ở pH acid. Chọn eter hoặc eter dầu hỏa vì ít tạo nhũ với nước, dễ bay hơi, không làm hư hoạt chất; tiêu chí chọn dung môi là hệ số phân bố K = Cnước/Cdung môi càng nhỏ càng tốt. Không chọn cloroform vì dễ tạo nhũ với nước; không chọn acetat ethyl, benzen hay cồn amylic vì ít dùng trong chiết chất độc hữu cơ. Lưu ý: eter và eter dầu hỏa dễ gây cháy và nổ nên thao tác phải cẩn thận.</p></div>
+      <p class="hint">Tự chấm theo tiêu chí — đối chiếu bài viết của em với đáp án mẫu rồi tích vào các ý em đã làm đúng:</p>
+      <ul class="criteria">
+        <li><label><input type="checkbox" data-case-points="2" data-points="3" /> Chọn đúng dung môi chiết: eter hoặc eter dầu hỏa <span class="pts">3 điểm</span></label></li>
+        <li><label><input type="checkbox" data-case-points="2" data-points="4" /> Nêu đúng pH acid cho nhóm barbituric và đúng tiêu chí chọn dung môi (hệ số phân bố K = Cnước/Cdung môi càng nhỏ càng tốt) <span class="pts">4 điểm</span></label></li>
+        <li><label><input type="checkbox" data-case-points="2" data-points="3" /> Giải thích đúng vì sao không chọn cloroform (dễ tạo nhũ với nước) và acetat ethyl, benzen, cồn amylic (ít dùng); nhớ lưu ý eter dễ cháy nổ; diễn đạt rõ ràng <span class="pts">3 điểm</span></label></li>
+      </ul>
+      <p class="case-score" data-case-score="2">Điểm tự chấm tình huống 2: 0/10</p>
+    </div>
+  </div>
+  <div class="grand-score" id="hd6-total" role="status"></div>
+</section>
+<p style="font-size:0.85rem;color:var(--muted);margin-top:22px">Nguồn: Nguyễn Thị Thu Hạnh (2026), Bài giảng Độc chất học, Chương 2 (mục 2.1–2.4); Đề cương chi tiết học phần Độc chất (DK1033). Lưu ý: mục 2.3.1.2 (vô cơ hóa bằng H2SO4 và H2O2) trong file bài giảng ghi các phương trình có HNO3 và HClO4, không khớp với tác nhân của mục đó — trang này không dùng các phương trình đó làm nội dung kiểm tra.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============ HĐ4: điền khuyết ============ */
+  var ANSWERS = {
+    1: { show: "50 ml", accept: ["50 ml", "50ml", "50"] },
+    2: { show: "20 ml", accept: ["20 ml", "20ml", "20"] },
+    3: { show: "10 ml", accept: ["10 ml", "10ml", "10"] },
+    4: { show: "heparin", accept: ["heparin", "ống có heparin", "có heparin"] },
+    5: { show: "không thêm chất bảo quản", accept: ["không thêm chất bảo quản", "không thêm", "không có chất bảo quản", "khong them chat bao quan", "khong them"] },
+    6: { show: "5–10 phút", accept: ["5–10 phút", "5-10 phút", "5–10 phut", "5-10 phut", "5–10", "5-10"] },
+    7: { show: "24 giờ", accept: ["24 giờ", "24 gio", "24h", "24"] },
+    8: { show: "5–25 lần", accept: ["5–25 lần", "5-25 lần", "5–25 lan", "5-25 lan", "5–25", "5-25"] }
+  };
+  function norm(s) {
+    return (s || "")
+      .toLowerCase()
+      .replace(/[–—]/g, "-")
+      .replace(/\s+/g, "");
+  }
+  var hd4Feedback = document.getElementById("hd4-feedback");
+  document.getElementById("hd4-check").addEventListener("click", function () {
+    var score = 0;
+    for (var n = 1; n <= 8; n++) {
+      var input = document.getElementById("b" + n);
+      var note = document.querySelector('[data-note="' + n + '"]');
+      var val = norm(input.value);
+      var ok = ANSWERS[n].accept.some(function (a) { return norm(a) === val; });
+      input.classList.remove("right", "wrong");
+      if (ok) {
+        score++;
+        input.classList.add("right");
+        note.classList.remove("show");
+        note.textContent = "";
+      } else {
+        input.classList.add("wrong");
+        note.textContent = "→ Đáp án: " + ANSWERS[n].show;
+        note.classList.add("show");
+      }
+    }
+    hd4Feedback.innerHTML =
+      '<span class="score">Đúng ' + score + '/8.</span> ' +
+      "Lưu ý hay nhầm: ba thể tích mẫu (50/20/10 ml) — học theo cặp “mẫu – thể tích”; " +
+      "xay nhanh (5–10 phút) khác lắc lâu (24 giờ); " +
+      "tỉ lệ dung môi tính theo thể tích chất độc, không phải thể tích mẫu.";
+    hd4Feedback.classList.add("show");
+  });
+  document.getElementById("hd4-reset").addEventListener("click", function () {
+    for (var n = 1; n <= 8; n++) {
+      var input = document.getElementById("b" + n);
+      input.value = "";
+      input.classList.remove("right", "wrong");
+      var note = document.querySelector('[data-note="' + n + '"]');
+      note.classList.remove("show");
+      note.textContent = "";
+    }
+    hd4Feedback.classList.remove("show");
+    hd4Feedback.innerHTML = "";
+  });
+
+  /* ============ HĐ5: nối cột ============ */
+  var PARTS = {
+    A: {
+      pairs: { "1": "a", "2": "b", "3": "c", "4": "d", "5": "e", "6": "f" },
+      traps: {
+        g: "Ý gây nhiễu: “Phản ứng hóa học đặc hiệu” là phương pháp xác định chất độc hữu cơ (mục 2.4.4), không phải để phân lập.",
+        h: "Ý gây nhiễu: “Chiết đo quang” là phương pháp xác định kim loại ở mức vi lượng (mục 2.3.3), không phải để phân lập."
+      },
+      tip: "Đúng 6/6. Mẹo học: mỗi phương pháp phân lập chỉ đúng với đúng nhóm chất độc của nó — học thuộc theo cặp “phương pháp – chất độc”.",
+      done: 0, selectedA: null
+    },
+    B: {
+      pairs: { "1": "a", "2": "b", "3": "c", "4": "d", "5": "e", "6": "f" },
+      traps: {
+        g: "Ý gây nhiễu: “Đựng trong ống không có chất chống đông” là sai — mẫu máu đựng trong ống có heparin.",
+        h: "Ý gây nhiễu: “Lấy sau khi bệnh nhân đã dùng thuốc điều trị” là sai — mẫu phải lấy càng sớm càng tốt, đặc biệt trước khi bệnh nhân sử dụng thuốc điều trị."
+      },
+      tip: "Đúng 6/6. Mẹo học: mỗi mẫu chỉ đúng với đúng cách lấy của nó — học thuộc theo cặp “mẫu – cách lấy”.",
+      done: 0, selectedA: null
+    }
+  };
+
+  function gridOf(part) { return document.querySelector('.match-grid[data-part="' + part + '"]'); }
+  function msgOf(part) { return document.querySelector('[data-msg="' + part + '"]'); }
+  function fbOf(part) { return document.querySelector('[data-feedback="' + part + '"]'); }
+
+  function setMsg(part, text, cls) {
+    var m = msgOf(part);
+    m.textContent = text;
+    m.className = "match-msg" + (cls ? " " + cls : "");
+  }
+
+  function attemptPair(part, aKey, bKey) {
+    var P = PARTS[part];
+    var grid = gridOf(part);
+    var aChip = grid.querySelector('[data-side="a"][data-key="' + aKey + '"]');
+    var bChip = grid.querySelector('[data-side="b"][data-key="' + bKey + '"]');
+    if (!aChip || !bChip || aChip.classList.contains("matched") || bChip.classList.contains("matched")) return;
+    if (P.pairs[aKey] === bKey) {
+      aChip.classList.add("matched");
+      bChip.classList.add("matched");
+      aChip.classList.remove("selected");
+      aChip.disabled = true;
+      bChip.disabled = true;
+      if (P.selectedA === aChip) P.selectedA = null;
+      P.done++;
+      if (P.done >= 6) {
+        setMsg(part, "", "");
+        var fb = fbOf(part);
+        fb.innerHTML = '<span class="score">' + P.tip + "</span>";
+        fb.classList.add("show");
+        var ex = document.getElementById("explain-" + part.toLowerCase());
+        if (ex) ex.style.display = "block";
+      } else {
+        setMsg(part, "Đúng cặp " + P.done + "/6 — tiếp tục nối các cặp còn lại.", "good");
+      }
+    } else {
+      bChip.classList.add("flash-wrong");
+      setTimeout(function () { bChip.classList.remove("flash-wrong"); }, 900);
+      if (P.traps[bKey]) {
+        setMsg(part, P.traps[bKey], "warn");
+      } else {
+        setMsg(part, "Chưa đúng cặp — thử lại với ý khác ở Cột B.", "warn");
+      }
+    }
+  }
+
+  Object.keys(PARTS).forEach(function (part) {
+    var grid = gridOf(part);
+    grid.addEventListener("click", function (ev) {
+      var chip = ev.target.closest(".chip");
+      if (!chip || chip.classList.contains("matched")) return;
+      var P = PARTS[part];
+      if (chip.dataset.side === "a") {
+        grid.querySelectorAll('[data-side="a"].selected').forEach(function (c) { c.classList.remove("selected"); });
+        chip.classList.add("selected");
+        P.selectedA = chip;
+        setMsg(part, "Đã chọn ý " + chip.dataset.key + " ở Cột A — giờ chạm ý tương ứng ở Cột B.", "");
+      } else {
+        if (P.selectedA) {
+          attemptPair(part, P.selectedA.dataset.key, chip.dataset.key);
+        } else {
+          setMsg(part, "Hãy chạm một ý ở Cột A trước, rồi chạm ý tương ứng ở Cột B.", "warn");
+        }
+      }
+    });
+    /* Kéo – thả trên máy tính */
+    grid.querySelectorAll('[data-side="a"]').forEach(function (chip) {
+      chip.addEventListener("dragstart", function (ev) {
+        ev.dataTransfer.setData("text/plain", part + ":" + chip.dataset.key);
+        ev.dataTransfer.effectAllowed = "link";
+      });
+    });
+    grid.querySelectorAll('[data-side="b"]').forEach(function (chip) {
+      chip.addEventListener("dragover", function (ev) { ev.preventDefault(); });
+      chip.addEventListener("drop", function (ev) {
+        ev.preventDefault();
+        var data = (ev.dataTransfer.getData("text/plain") || "").split(":");
+        if (data.length === 2 && data[0] === part) attemptPair(part, data[1], chip.dataset.key);
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-reset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var part = btn.getAttribute("data-reset");
+      var P = PARTS[part];
+      P.done = 0;
+      P.selectedA = null;
+      gridOf(part).querySelectorAll(".chip").forEach(function (c) {
+        c.classList.remove("matched", "selected", "flash-wrong");
+        c.disabled = false;
+      });
+      setMsg(part, "", "");
+      var fb = fbOf(part);
+      fb.classList.remove("show");
+      fb.innerHTML = "";
+      var ex = document.getElementById("explain-" + part.toLowerCase());
+      if (ex) ex.style.display = "none";
+    });
+  });
+
+  /* ============ HĐ6: tự luận + tự chấm ============ */
+  document.querySelectorAll("[data-model]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var box = document.querySelector('[data-model-box="' + btn.getAttribute("data-model") + '"]');
+      var open = box.classList.toggle("show");
+      btn.textContent = open ? "Ẩn đáp án mẫu" : "Xem đáp án mẫu";
+      updateHd6Total();
+    });
+  });
+  function caseScore(n) {
+    var sum = 0;
+    document.querySelectorAll('[data-case-points="' + n + '"]').forEach(function (cb) {
+      if (cb.checked) sum += parseInt(cb.getAttribute("data-points"), 10);
+    });
+    return sum;
+  }
+  function updateHd6Total() {
+    var s1 = caseScore(1), s2 = caseScore(2);
+    var el1 = document.querySelector('[data-case-score="1"]');
+    var el2 = document.querySelector('[data-case-score="2"]');
+    if (el1) el1.textContent = "Điểm tự chấm tình huống 1: " + s1 + "/10";
+    if (el2) el2.textContent = "Điểm tự chấm tình huống 2: " + s2 + "/10";
+    var total = document.getElementById("hd6-total");
+    var anyOpen = document.querySelectorAll(".model.show").length > 0;
+    if (anyOpen) {
+      total.textContent = "Tổng điểm tự chấm HĐ6: " + (s1 + s2) + "/20";
+      total.classList.add("show");
+    } else {
+      total.classList.remove("show");
+    }
+  }
+  document.querySelectorAll("[data-case-points]").forEach(function (cb) {
+    cb.addEventListener("change", updateHd6Total);
+  });
+})();
+</script>
+</body>
+</html>
